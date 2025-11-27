@@ -1,0 +1,66 @@
+{%extends 'theme.html'%}
+{%block main%}
+ <div class="container ">
+    <div class="row m-5">
+        <div class="col-lg-6 mx-auto">
+         <div class="border shadow">
+           <center> <h1 class="m-3">Create an account</h1></center>
+           {% if error %}
+           <div>
+             <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>{{error}}</strong> 
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+           </div>
+           {% elif successmsg %}
+             <div>
+             <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>{{successmsg}}</strong> 
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+           </div>
+
+           {%endif%}
+         <form class="m-3" method="POST" action="{% url 'signup'%}">
+            {%csrf_token%} 
+            <div class="form-group">
+                <label>First Name</label>
+                 <input type="text" name="fn" class="form-control">
+                 
+            </div>
+             <div class="form-group">
+                <label>Last Name</label>
+                 <input type="text" name="ln" class="form-control">
+                 
+            </div>
+            <div class="form-group">
+                <label>E mail</label>
+                 <input type="text" name="email" class="form-control">
+                 
+            </div>
+             <div class="form-group">
+                <label>mobile number(10digits)</label>
+                 <input type="text" name="mobile" class="form-control">
+                 
+            </div>
+             <div class="form-group">
+                <label>password</label>
+                 <input type="text" name="password" class="form-control">
+                 
+            </div>
+             <div class="form-group">
+                
+                 <input type="submit" value="submit"
+                 class=" btn btn-outline-dark mt-4 mb-3">
+                 
+
+                 
+            </div>
+           </form>
+        </div>
+         </div>
+        </div>
+    </div>
+ </div>
+
+{%endblock%}
